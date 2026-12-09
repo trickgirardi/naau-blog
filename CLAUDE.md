@@ -1,0 +1,49 @@
+# Athanor Blog (Payload + Next.js)
+
+Blog do projeto Athanor e, ao mesmo tempo, base replicável para vender blogs a empresas leigas
+(combo do blog + pack semanal de posts gerados por IA, revisados pelo cliente no painel).
+Contexto e decisões: doc `decisoes-tecnicas-blog.md` no Project "Reboot". Medições e pendências: `SPIKE.md`.
+
+## Stack
+
+- Payload 3.94.2 + Next.js 16 no MESMO app (admin em `/admin`, Local API, sem HTTP entre front e CMS).
+- Postgres 16. Node 24 e pnpm. Admin em português (`i18n` em `src/payload.config.ts`).
+- Deploy alvo: VPS Contabo + Dokploy (imagem buildada em CI), Cloudflare só como DNS/CDN.
+
+## Comandos
+
+- `docker compose up -d` (Postgres) · `pnpm install` · `pnpm payload run src/scripts/spike-seed.ts`
+- `pnpm dev` · `pnpm build && pnpm start` · `pnpm generate:types` (rodar após mudar coleções)
+- `bash scripts/test-ai-flow.sh` (10 verificações do fluxo de IA; precisa de `pnpm start` no ar)
+
+## Regras que NÃO podem ser quebradas
+
+1. Conteúdo de IA nunca vai ao ar sem humano: o agente (papel `agent`) só cria rascunhos `ai_draft`
+   e post de origem IA só publica se `aiMeta.reviewStatus === 'approved'`
+   (`src/collections/Posts/hooks/aiWorkflow.ts`). Vale para painel, REST, Local API e agendamento.
+2. A única porta de entrada da IA é `POST /api/posts/ai-draft` (`src/endpoints/aiDraft.ts`):
+   campos em lista fixa, fonte (`sources`) obrigatória, o agente não escolhe status nem datas.
+3. Papéis: `admin` (você), `reviewer` (cliente), `agent` (API key, nunca entra no painel).
+   Campos internos da IA (modelo, versão do brief, texto original) só o admin lê.
+4. Slugs usam `ptSlugify` (transliteração). Não voltar ao slugify padrão do Payload: ele remove acentos.
+5. Produção usa migrations (`payload migrate`), nunca o push automático do modo dev.
+
+## Performance
+
+- Rotas de post são SSG com revalidação ao publicar. Não ler `cookies()`/`headers()` no layout
+  (torna tudo dinâmico).
+- Orçamento: Lighthouse mobile ≥ 95, CLS 0, JS ≤ ~150 KB gzip na página de post
+  (React + Next já são ~115 KB). Sem client component novo em rota de blog sem necessidade.
+- Alvos conhecidos: lazy-load do bloco de código (prism), `tailwind-merge`, chunk do Lexical.
+
+## Convenções
+
+- Responder e escrever textos do site em português do Brasil.
+- Marca como dado: nome, cores, fontes, navegação ficam em config/tokens, não espalhados em componentes.
+- Não extrair template antes do Athanor estar no ar.
+
+## Pendências
+
+Tema próprio · publicação agendada com o portão de aprovação (não testada) · `Dockerfile` (não validado) ·
+e-mail (hoje só loga no console) · purga de cache da Cloudflare ao publicar, se cachear HTML ·
+primeiro usuário vira admin por hook (revisar antes de expor um deploy público).
