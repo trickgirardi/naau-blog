@@ -16,6 +16,8 @@ export const revalidatePost: CollectionAfterChangeHook<Post> = ({
       payload.logger.info(`Revalidating post at path: ${path}`)
 
       revalidatePath(path)
+      revalidatePath('/') // home lista os últimos posts
+      revalidatePath('/posts')
       revalidateTag('posts-sitemap', 'max')
     }
 
@@ -26,6 +28,8 @@ export const revalidatePost: CollectionAfterChangeHook<Post> = ({
       payload.logger.info(`Revalidating old post at path: ${oldPath}`)
 
       revalidatePath(oldPath)
+      revalidatePath('/')
+      revalidatePath('/posts')
       revalidateTag('posts-sitemap', 'max')
     }
   }
@@ -37,6 +41,8 @@ export const revalidateDelete: CollectionAfterDeleteHook<Post> = ({ doc, req: { 
     const path = `/posts/${doc?.slug}`
 
     revalidatePath(path)
+    revalidatePath('/')
+    revalidatePath('/posts')
     revalidateTag('posts-sitemap', 'max')
   }
 
