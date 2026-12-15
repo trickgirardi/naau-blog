@@ -12,9 +12,10 @@ import { beforeSyncWithSearch } from '@/search/beforeSync'
 
 import { Page, Post } from '@/payload-types'
 import { getServerSideURL } from '@/utilities/getURL'
+import { brand } from '@/config/brand'
 
 const generateTitle: GenerateTitle<Post | Page> = ({ doc }) => {
-  return doc?.title ? `${doc.title} | Payload Website Template` : 'Payload Website Template'
+  return doc?.title ? `${doc.title}${brand.titleSuffix}` : brand.name
 }
 
 const generateURL: GenerateURL<Post | Page> = ({ doc }) => {

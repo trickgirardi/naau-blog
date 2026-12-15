@@ -6,11 +6,28 @@ const config = {
         DEFAULT: {
           css: [
             {
-              '--tw-prose-body': 'var(--text)',
-              '--tw-prose-headings': 'var(--text)',
+              '--tw-prose-body': 'var(--foreground)',
+              '--tw-prose-headings': 'var(--foreground)',
+              '--tw-prose-links': 'var(--primary)',
+              '--tw-prose-bold': 'var(--foreground)',
+              '--tw-prose-quote-borders': 'var(--primary)',
+              '--tw-prose-counters': 'var(--muted-foreground)',
+              '--tw-prose-bullets': 'var(--muted-foreground)',
+              '--tw-prose-hr': 'var(--border)',
+              a: {
+                textDecorationThickness: '1px',
+                textUnderlineOffset: '0.2em',
+                '&:hover': { textDecorationThickness: '2px' },
+              },
               h1: {
-                fontWeight: 'normal',
+                fontWeight: 600,
+                letterSpacing: '-0.025em',
+                lineHeight: '1.1',
                 marginBottom: '0.25em',
+              },
+              'h2, h3, h4': {
+                letterSpacing: '-0.015em',
+                lineHeight: '1.25',
               },
             },
           ],

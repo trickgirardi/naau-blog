@@ -1,29 +1,44 @@
 import clsx from 'clsx'
 import React from 'react'
 
+import { brand } from '@/config/brand'
+
 interface Props {
   className?: string
+  /** Mantidos por compatibilidade com o template; o logo agora é texto + SVG inline. */
   loading?: 'lazy' | 'eager'
   priority?: 'auto' | 'high' | 'low'
 }
 
-export const Logo = (props: Props) => {
-  const { loading: loadingFromProps, priority: priorityFromProps, className } = props
-
-  const loading = loadingFromProps || 'lazy'
-  const priority = priorityFromProps || 'low'
-
+/**
+ * Marca Naau: símbolo simples em SVG inline (sem requisição) + nome em texto.
+ * Usa `currentColor` no texto e o token `--primary` no símbolo, então segue o tema.
+ */
+export const Logo = ({ className }: Props) => {
   return (
-    /* eslint-disable @next/next/no-img-element */
-    <img
-      alt="Payload Logo"
-      width={193}
-      height={34}
-      loading={loading}
-      fetchPriority={priority}
-      decoding="async"
-      className={clsx('max-w-[9.375rem] w-full h-[34px]', className)}
-      src="https://raw.githubusercontent.com/payloadcms/payload/3.x/packages/ui/src/assets/payload-logo-light.svg"
-    />
+    <span
+      className={clsx(
+        'inline-flex items-center gap-2 text-xl font-semibold tracking-tight leading-none',
+        className,
+      )}
+    >
+      <svg
+        aria-hidden="true"
+        className="h-6 w-6 text-primary"
+        fill="none"
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect fill="currentColor" height="24" rx="7" width="24" />
+        <path
+          d="M7 17V7l10 10V7"
+          stroke="var(--primary-foreground)"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="2.25"
+        />
+      </svg>
+      <span>{brand.name}</span>
+    </span>
   )
 }
