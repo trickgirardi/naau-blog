@@ -49,6 +49,9 @@ jobs:
           DATABASE_URL: ${{ env.BUILD_DB }}
           PAYLOAD_SECRET: build-only-placeholder
           NEXT_PUBLIC_SERVER_URL: ${{ vars.SITE_URL }}
+          # Sem isso o Payload entra em modo dev, faz push do schema e grava a linha "dev"
+          # em payload_migrations, e o build pergunta "continuar?" e trava.
+          NODE_ENV: production
         run: |
           pnpm migrate
           pnpm seed:content
@@ -64,6 +67,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: docker/build-push-action@v6
+        timeout-minutes: 15
         with:
           context: .
           network: host # alcança o Postgres do serviço em 127.0.0.1
