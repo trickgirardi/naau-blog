@@ -13,7 +13,7 @@ Contexto e decisões: doc `decisoes-tecnicas-blog.md` no Project "Reboot". Medi�
 ## Comandos
 
 - `docker compose up -d` (Postgres) · `pnpm install` · `pnpm payload run src/scripts/spike-seed.ts` (só dev: usuários de teste)
-- `pnpm seed:content` (posts reais de `src/scripts/content/posts.ts`; idempotente, roda em produção após `payload migrate` e antes do build)
+- `pnpm seed:content` (posts de `src/scripts/content/posts.ts`; páginas Sobre/Contato/Privacidade, formulário de contato e menu/rodapé de `pages.ts`; idempotente, roda em produção após `payload migrate` e antes do build)
 - `ADMIN_EMAIL=... ADMIN_PASSWORD=... pnpm create-admin` (cria/promove o admin; não há mais "primeiro usuário vira admin")
 - `pnpm migrate:create <nome>` (após mudar coleções/campos; commitar `src/migrations/`) · `pnpm migrate` (produção, antes do `seed:content` e do build)
 - `pnpm dev` · `pnpm build && pnpm start` · `pnpm generate:types` (rodar após mudar coleções)
