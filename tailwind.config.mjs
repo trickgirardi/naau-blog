@@ -29,6 +29,15 @@ const config = {
                 letterSpacing: '-0.015em',
                 lineHeight: '1.25',
               },
+              // Sem as crases que o plugin de tipografia adiciona ao redor do código inline
+              'code::before': { content: 'none' },
+              'code::after': { content: 'none' },
+              code: {
+                backgroundColor: 'var(--muted)',
+                borderRadius: '0.25rem',
+                padding: '0.125rem 0.3rem',
+                fontWeight: 500,
+              },
             },
           ],
         },
