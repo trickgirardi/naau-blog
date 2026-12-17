@@ -1,0 +1,84 @@
+name: Build e publica a imagem
+
+# A cada push na main: sobe um Postgres efêmero, aplica migrations e o seed de conteúdo nele
+# (o build do Next consulta o banco), builda a imagem e publica no GHCR.
+# As migrations de PRODUÇÃO rodam sozinhas quando o container inicia (prodMigrations).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/naau-blog
+  BUILD_DB: postgresql://postgres:postgres@127.0.0.1:5432/naau_build
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: naau_build
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Prepara o banco de build (migrations + conteúdo)
+        env:
+          DATABASE_URL: ${{ env.BUILD_DB }}
+          PAYLOAD_SECRET: build-only-placeholder
+          NEXT_PUBLIC_SERVER_URL: ${{ vars.SITE_URL }}
+        run: |
+          pnpm migrate
+          pnpm seed:content
+
+      - uses: docker/setup-buildx-action@v3
+        with:
+          driver: docker # usa o daemon do runner, o que permite `network: host` no build
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          network: host # alcança o Postgres do serviço em 127.0.0.1
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:${{ github.sha }}
+          build-args: |
+            DATABASE_URL=${{ env.BUILD_DB }}
+            NEXT_PUBLIC_SERVER_URL=${{ vars.SITE_URL }}
+
+      # Opcional: se existir o secret DOKPLOY_WEBHOOK_URL, manda o Dokploy puxar a imagem nova.
+      - name: Dispara o deploy no Dokploy
+        if: ${{ env.HAS_HOOK == 'true' }}
+        env:
+          HAS_HOOK: ${{ secrets.DOKPLOY_WEBHOOK_URL != '' }}
+          HOOK: ${{ secrets.DOKPLOY_WEBHOOK_URL }}
+        run: curl -fsS -X POST "$HOOK"

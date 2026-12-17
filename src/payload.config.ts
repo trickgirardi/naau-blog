@@ -12,6 +12,7 @@ import { Posts } from './collections/Posts'
 import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
+import { migrations } from './migrations'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
@@ -57,6 +58,9 @@ export default buildConfig({
   editor: defaultLexical,
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL },
+    // Em produção (NODE_ENV=production) aplica as migrations pendentes ao iniciar o app:
+    // a imagem standalone não tem o CLI do Payload para rodar `payload migrate`.
+    prodMigrations: migrations,
   }),
   i18n: { supportedLanguages: { pt }, fallbackLanguage: 'pt' },
   collections: [Pages, Posts, Media, Categories, Users],
