@@ -26,6 +26,7 @@ export default async function HomePage() {
       title: true,
       slug: true,
       categories: true,
+      heroImage: true,
       meta: true,
     },
   })

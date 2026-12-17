@@ -8,7 +8,7 @@ import type { Post } from '@/payload-types'
 
 import { Media } from '@/components/Media'
 
-export type CardPostData = Pick<Post, 'slug' | 'categories' | 'meta' | 'title'>
+export type CardPostData = Pick<Post, 'slug' | 'categories' | 'heroImage' | 'meta' | 'title'>
 
 export const Card: React.FC<{
   alignItems?: 'center'
@@ -21,8 +21,10 @@ export const Card: React.FC<{
   const { card, link } = useClickableCard({})
   const { className, doc, relationTo, showCategories, title: titleFromProps } = props
 
-  const { slug, categories, meta, title } = doc || {}
+  const { slug, categories, heroImage, meta, title } = doc || {}
   const { description, image: metaImage } = meta || {}
+  // Imagem de capa do post; se não houver, cai para a imagem de SEO
+  const image = heroImage || metaImage
 
   const hasCategories = categories && Array.isArray(categories) && categories.length > 0
   const titleToUse = titleFromProps || title
@@ -37,9 +39,16 @@ export const Card: React.FC<{
       )}
       ref={card.ref}
     >
-      <div className="relative w-full ">
-        {!metaImage && <div aria-hidden="true" className="aspect-video w-full bg-muted" />}
-        {metaImage && typeof metaImage !== 'string' && <Media resource={metaImage} size="33vw" />}
+      <div aria-hidden={!image || undefined} className="relative aspect-video w-full overflow-hidden bg-muted">
+        {image && typeof image === 'object' && (
+          <Media
+            fill
+            imgClassName="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
+            pictureClassName="contents"
+            resource={image}
+            size="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          />
+        )}
       </div>
       <div className="p-4">
         {showCategories && hasCategories && (
