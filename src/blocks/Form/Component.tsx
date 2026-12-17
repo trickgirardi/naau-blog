@@ -2,7 +2,7 @@
 import type { FormFieldBlock, Form as FormType } from '@payloadcms/plugin-form-builder/types'
 
 import { useRouter } from 'next/navigation'
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useRef, useState } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 import RichText from '@/components/RichText'
 import { Button } from '@/components/ui/button'
@@ -45,6 +45,9 @@ export const FormBlock: React.FC<
   const [hasSubmitted, setHasSubmitted] = useState<boolean>()
   const [error, setError] = useState<{ message: string; status?: string } | undefined>()
   const router = useRouter()
+  // Anti-spam (ver src/hooks/formAntiSpam.ts): honeypot + tempo entre abrir e enviar
+  const openedAt = useRef(Date.now())
+  const honeypot = useRef<HTMLInputElement>(null)
 
   const onSubmit = useCallback(
     (data: FormFieldBlock[]) => {
@@ -52,10 +55,14 @@ export const FormBlock: React.FC<
       const submitForm = async () => {
         setError(undefined)
 
-        const dataToSend = Object.entries(data).map(([name, value]) => ({
-          field: name,
-          value,
-        }))
+        const dataToSend = [
+          ...Object.entries(data).map(([name, value]) => ({
+            field: name,
+            value,
+          })),
+          { field: '_hp', value: honeypot.current?.value ?? '' },
+          { field: '_elapsed', value: String(Date.now() - openedAt.current) },
+        ]
 
         // delay loading indicator by 1s
         loadingTimerID = setTimeout(() => {
@@ -82,7 +89,7 @@ export const FormBlock: React.FC<
             setIsLoading(false)
 
             setError({
-              message: res.errors?.[0]?.message || 'Internal Server Error',
+              message: res.errors?.[0]?.message || 'Erro interno. Tente novamente.',
               status: res.status,
             })
 
@@ -103,7 +110,7 @@ export const FormBlock: React.FC<
           console.warn(err)
           setIsLoading(false)
           setError({
-            message: 'Something went wrong.',
+            message: 'Algo deu errado. Tente novamente.',
           })
         }
       }
@@ -123,10 +130,21 @@ export const FormBlock: React.FC<
           {!isLoading && hasSubmitted && confirmationType === 'message' && (
             <RichText data={confirmationMessage} />
           )}
-          {isLoading && !hasSubmitted && <p>Loading, please wait...</p>}
-          {error && <div>{`${error.status || '500'}: ${error.message || ''}`}</div>}
+          {isLoading && !hasSubmitted && <p>Enviando, aguarde...</p>}
+          {error && (
+            <div className="mb-4 text-destructive" role="alert">
+              {error.message}
+            </div>
+          )}
           {!hasSubmitted && (
             <form id={formID} onSubmit={handleSubmit(onSubmit)}>
+              {/* Honeypot: invisível para pessoas e leitores de tela; robôs costumam preenchê-lo */}
+              <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                <label>
+                  Não preencha este campo
+                  <input autoComplete="off" name="website" ref={honeypot} tabIndex={-1} type="text" />
+                </label>
+              </div>
               <div className="mb-4 last:mb-0">
                 {formFromProps &&
                   formFromProps.fields &&

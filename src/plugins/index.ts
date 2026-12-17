@@ -12,6 +12,7 @@ import { beforeSyncWithSearch } from '@/search/beforeSync'
 
 import { Page, Post } from '@/payload-types'
 import { getServerSideURL } from '@/utilities/getURL'
+import { formAntiSpam } from '@/hooks/formAntiSpam'
 import { storagePlugins } from './storage'
 import { brand } from '@/config/brand'
 
@@ -60,6 +61,9 @@ export const plugins: Plugin[] = [
   formBuilderPlugin({
     fields: {
       payment: false,
+    },
+    formSubmissionOverrides: {
+      hooks: { beforeChange: [formAntiSpam] },
     },
     formOverrides: {
       fields: ({ defaultFields }) => {
