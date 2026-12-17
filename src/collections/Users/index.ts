@@ -50,19 +50,5 @@ export const Users: CollectionConfig = {
       },
     },
   ],
-  hooks: {
-    beforeValidate: [
-      // O primeiro usuário criado (onboarding do painel) vira admin.
-      async ({ data, operation, req }) => {
-        if (operation !== 'create') return data
-        const { totalDocs } = await req.payload.count({
-          collection: 'users',
-          overrideAccess: true,
-        })
-        if (totalDocs === 0) return { ...data, role: 'admin' }
-        return data
-      },
-    ],
-  },
   timestamps: true,
 }

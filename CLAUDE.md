@@ -14,6 +14,7 @@ Contexto e decisões: doc `decisoes-tecnicas-blog.md` no Project "Reboot". Medi�
 
 - `docker compose up -d` (Postgres) · `pnpm install` · `pnpm payload run src/scripts/spike-seed.ts` (só dev: usuários de teste)
 - `pnpm seed:content` (posts reais de `src/scripts/content/posts.ts`; idempotente, roda em produção após `payload migrate` e antes do build)
+- `ADMIN_EMAIL=... ADMIN_PASSWORD=... pnpm create-admin` (cria/promove o admin; não há mais "primeiro usuário vira admin")
 - `pnpm migrate:create <nome>` (após mudar coleções/campos; commitar `src/migrations/`) · `pnpm migrate` (produção, antes do `seed:content` e do build)
 - `pnpm dev` · `pnpm build && pnpm start` · `pnpm generate:types` (rodar após mudar coleções)
 - `bash scripts/test-ai-flow.sh` (10 verificações do fluxo de IA; precisa de `pnpm start` no ar)
@@ -46,6 +47,5 @@ Contexto e decisões: doc `decisoes-tecnicas-blog.md` no Project "Reboot". Medi�
 
 ## Pendências
 
-Tema próprio · publicação agendada com o portão de aprovação (não testada) · `Dockerfile` (não validado) ·
-e-mail (hoje só loga no console) · purga de cache da Cloudflare ao publicar, se cachear HTML ·
-primeiro usuário vira admin por hook (revisar antes de expor um deploy público).
+Tema próprio · publicação agendada com o portão de aprovação (não testada) · e-mail (hoje só loga no console) · purga de cache da Cloudflare ao publicar, se cachear HTML ·
+sem usuário no banco, `/admin/create-first-user` fica aberto: rode `pnpm create-admin` antes de expor o deploy.

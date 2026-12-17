@@ -12,6 +12,7 @@ import { beforeSyncWithSearch } from '@/search/beforeSync'
 
 import { Page, Post } from '@/payload-types'
 import { getServerSideURL } from '@/utilities/getURL'
+import { storagePlugins } from './storage'
 import { brand } from '@/config/brand'
 
 const generateTitle: GenerateTitle<Post | Page> = ({ doc }) => {
@@ -25,6 +26,7 @@ const generateURL: GenerateURL<Post | Page> = ({ doc }) => {
 }
 
 export const plugins: Plugin[] = [
+  ...storagePlugins,
   redirectsPlugin({
     collections: ['pages', 'posts'],
     overrides: {

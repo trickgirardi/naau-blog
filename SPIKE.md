@@ -57,6 +57,6 @@ do template; Postgres fora da máquina local; e-mail (o template só loga no con
 ## Pendências conhecidas
 
 - Tema próprio (o visual é o do template); lazy-load do bloco de código; revisar o chunk do Lexical.
-- Primeiro usuário do painel vira admin por hook; revisar antes de expor um deploy público.
+- ~~Primeiro usuário vira admin por hook~~ removido; use `pnpm create-admin` (e crie o admin antes de expor o deploy).
 - Em produção use migrations (`payload migrate`), não o push automático do modo dev.
 - Se houver Cloudflare cacheando HTML na frente, é preciso purgar o cache ao publicar.
