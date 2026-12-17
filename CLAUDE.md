@@ -12,7 +12,8 @@ Contexto e decisões: doc `decisoes-tecnicas-blog.md` no Project "Reboot". Medi�
 
 ## Comandos
 
-- `docker compose up -d` (Postgres) · `pnpm install` · `pnpm payload run src/scripts/spike-seed.ts`
+- `docker compose up -d` (Postgres) · `pnpm install` · `pnpm payload run src/scripts/spike-seed.ts` (só dev: usuários de teste)
+- `pnpm seed:content` (posts reais de `src/scripts/content/posts.ts`; idempotente, roda em produção após `payload migrate` e antes do build)
 - `pnpm dev` · `pnpm build && pnpm start` · `pnpm generate:types` (rodar após mudar coleções)
 - `bash scripts/test-ai-flow.sh` (10 verificações do fluxo de IA; precisa de `pnpm start` no ar)
 

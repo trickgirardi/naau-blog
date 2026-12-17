@@ -10,7 +10,7 @@ Requisitos: Node 24, pnpm, Postgres 16 (`docker compose up -d` sobe um).
 ```bash
 cp .env.example .env        # ajuste os segredos
 pnpm install
-pnpm payload run src/scripts/spike-seed.ts   # cria usuários e 3 posts
+pnpm payload run src/scripts/spike-seed.ts   # cria os 3 usuários (sem posts)
 pnpm dev                                      # ou: pnpm build && pnpm start
 ```
 
