@@ -128,4 +128,60 @@ Se você só quer um filtro básico e zero manutenção, vá de Cloudflare. Se q
 
 Bloquear o caminho não é vencer o vício, mas faz você pensar uma vez antes de ir. Às vezes uma vez já basta.`,
   },
+  {
+    slug: 'musica-sem-piloto-automatico-por-que-troquei-o-spotify-pelo-qobuz',
+    title: 'Música sem piloto automático: por que troquei o Spotify pelo Qobuz',
+    description:
+      'Troquei o Spotify pelo Qobuz: curadoria humana, som sem perdas, IA marcada e o mesmo preço. O que ganhei, o que falta e o lado ético.',
+    markdown: `Eu abria o Spotify para ouvir o que eu gosto e dava de cara, logo na primeira dobra do app, com:
+
+- música atual de um artista aleatório, que não tem nada a ver com o que eu escuto, e eu sem saber por que estava ali;
+- toneladas de playlists genéricas, muitas feitas por IA;
+- um app cheio de opções e de conteúdo genérico, que mais atrapalha do que ajuda.
+
+E tem o lado ético. Eu tento ser um consumidor mais consciente, e saber o que está por trás do serviço que eu pago também pesou: o investimento do fundador em tecnologia militar, o uso de IA e a coleta de dados. Detalho isso mais abaixo.
+
+Ouvir música virou procurar a minha música no meio do ruído. Foi aí que troquei pelo Qobuz.
+
+## Por que isso importa
+
+Consumo consciente não é só bloquear o que faz mal. É também escolher com intenção o que entra: música ocupa horas da sua atenção todo dia. E o serviço que você assina define o modelo. Em um, quem manda é o algoritmo. No outro, é uma curadoria feita por pessoas, e você escolhe o que ouvir.
+
+## Ponto de partida: Qobuz
+
+Streaming francês, só por assinatura, sem plano gratuito. A página oficial brasileira mostra o plano Studio [a partir de R$ 21,60 por mês](https://www.qobuz.com/br-pt/music/streaming/offers), com um mês grátis e modo offline incluído. É praticamente o mesmo preço do Spotify: o Premium Individual [custa R$ 23,90 por mês](https://tecnoblog.net/noticias/spotify-premium-fica-mais-caro-no-brasil-veja-os-novos-precos/).
+
+- **Curadoria humana:** artigos, resenhas e playlists escritas por gente. A [TechRadar](https://www.techradar.com/reviews/qobuz-review) destaca isso, e a ausência de DJ de IA.
+- **Música gerada por IA fica visível:** o Qobuz [passou a marcar essas faixas no app](https://www.musicbusinessworldwide.com/qobuz-starts-tagging-ai-generated-music-in-its-app-and-says-60-of-streams-on-ai-tracks-are-fraudulent/).
+- **Paga melhor aos artistas:** o guia de streaming do [Ethical Consumer](https://www.ethicalconsumer.org/technology/shopping-guide/music-streaming) dá nota 60 de 100 em compensação de artistas ao Qobuz, contra 0 ao Spotify.
+- **Som sem perdas, e em alta resolução:** no Qobuz, [100% do catálogo toca em qualidade de CD](https://try.qobuz.com/special-offer-bf-2025/?country=BR) (FLAC 16 bits/44,1 kHz), e boa parte dele chega a [24 bits/192 kHz](https://www.qobuz.com/store-router/music/streaming/offers). Com um bom fone ou uma boa caixa, você ouve nuances que a compressão do streaming comum pode deixar de lado. Num aparelho básico a diferença é mais discreta. É um investimento que cresce com o seu som: no dia em que você tiver um equipamento melhor, o Qobuz já estará pronto para entregar tudo.
+- **Interface mais limpa e coesa:** eu gostei mais da UI/UX do Qobuz do que da do Spotify. Isso é pessoal, então vale ver com os seus próprios olhos no mês grátis.
+- **O que falta:** não há podcasts ([Trusted Reviews](https://www.trustedreviews.com/reviews/qobuz-review)) nem áudio espacial ([Tom’s Guide](https://www.tomsguide.com/audio/qobuz-review)). Também não existem playlists colaborativas nem filtro de conteúdo explícito. O catálogo passa de [100 milhões de faixas](https://www.qobuz.com/store-router/music/streaming/offers), e no meu caso toda a MPB que escuto está lá. Vale testar com os seus favoritos no mês grátis.
+
+**Para quem é:** quem gosta de ouvir álbuns e não apenas playlists, descobrir música com ajuda de gente e quer um som que acompanhe o equipamento que tiver.
+
+E as suas playlists? Dá para levar para o Qobuz com ferramentas como o [Soundiiz](https://soundiiz.com/pt/tutorial/spotify-to-qobuz) e o [TuneMyMusic](https://www.tunemymusic.com/pt/transfer/spotify-to-qobuz), que transferem playlists, músicas curtidas, álbuns e artistas. No plano grátis do Soundiiz, a transferência é uma playlist por vez. Eu preferi começar do zero e ir reconhecendo as músicas que amo, e descobri muitas outras excelentes no processo.
+
+## E o lado ético do Spotify?
+
+Sem sermão, só fatos:
+
+- O fundador, Daniel Ek, investiu em uma empresa de drones com IA, a Helsing, e vários artistas [tiraram a música da plataforma](https://www.npr.org/2025/09/09/nx-s1-5522297/musicians-leaving-spotify-protest-hotline-tnt-king-gizzard-and-the-lizard-wizard) por isso.
+- Anúncios de recrutamento do ICE (órgão americano de imigração) [irritaram muitos usuários](https://www.euronews.com/culture/2025/10/22/spotify-users-boycott-streaming-platform-over-ice-recruitment-ads). O Spotify diz que pararam em janeiro de 2026.
+- O Spotify diz [repassar cerca de 70% da receita à indústria da música](https://newsroom.spotify.com/tag/loudclear/). Críticos respondem que os números gerais escondem o que o artista comum recebe.
+- IA na plataforma: o Spotify [aceita música feita com IA, desde que declarada](https://au.rollingstone.com/?p=84176), e só em agosto de 2026 passou a [marcar artistas de IA e tirá-los das recomendações](https://techcrunch.com/2026/08/11/spotify-will-label-ai-persona-profiles-and-exclude-their-music-from-recommendations/). A jornalista Liz Pelly também relata o uso de [“artistas fantasma” nas playlists](https://ra.co/news/83675) para pagar menos royalties. E tem a conta ambiental: IA generativa gasta muita energia, e uma [estimativa de 2025](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12827721/) coloca a pegada de carbono dos sistemas de IA entre 32,6 e 79,7 milhões de toneladas de CO₂ só naquele ano. Ninguém mediu quanto disso vem do Spotify, mas quanto mais a plataforma depende de IA, mais ela entra nessa conta.
+- Mais dados coletados: a [Choice](https://www.choice.com.au/data-protection-and-privacy/data-collection-and-use/who-has-your-data/articles/spotify-personal-data) aponta que o Spotify coleta mais do que a maioria imagina, incluindo dados de sensores do celular e de outros aparelhos na sua rede Wi-Fi, e que o uso de IA nem é mencionado na política. O Qobuz, pela política dele, coleta o mínimo.
+
+Você decide quanto isso pesa.
+
+## Qual escolher?
+
+- Quer streaming no dia a dia, sem algoritmo mandando: Qobuz.
+- Ouve muito podcast: mantenha o app que já usa para isso e deixe o Qobuz para a música.
+- Usa playlist colaborativa ou precisa filtrar conteúdo explícito: o Qobuz não tem essas duas coisas.
+
+## Fechamento
+
+Trocar de serviço não muda o mundo, mas mudou duas coisas para mim: a minha relação com o que eu escuto e a consciência de para quem vai o meu dinheiro. Pelo mesmo preço, ganhei um app mais limpo, um som que acompanha o equipamento que eu tiver e a volta de escolher a minha música, em vez de aceitar o que o algoritmo empurra. Começar do zero me fez reencontrar o que eu amo e descobrir muita coisa boa. Não é perfeito: faltam podcasts, playlist colaborativa e filtro de conteúdo explícito. Se isso não pesa para você, o mês grátis é um bom teste.`,
+  },
 ]
