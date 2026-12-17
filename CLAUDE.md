@@ -13,8 +13,8 @@ Contexto e decisões: doc `decisoes-tecnicas-blog.md` no Project "Reboot". Medi�
 ## Comandos
 
 - `docker compose up -d` (Postgres) · `pnpm install` · `pnpm payload run src/scripts/spike-seed.ts` (só dev: usuários de teste)
-- `pnpm seed:content` (posts de `src/scripts/content/posts.ts`; páginas Sobre/Contato/Privacidade, formulário de contato e menu/rodapé de `pages.ts`; idempotente, roda em produção após `payload migrate` e antes do build)
-- `ADMIN_EMAIL=... ADMIN_PASSWORD=... pnpm create-admin` (cria/promove o admin; não há mais "primeiro usuário vira admin")
+- `pnpm seed:content` (posts de `src/scripts/content/posts.ts`; páginas Sobre/Contato/Privacidade, formulário de contato e menu/rodapé de `pages.ts`; idempotente; roda no CI antes do build e, em produção, o app também roda sozinho ao iniciar via `onInit`, `src/bootstrap/`)
+- `ADMIN_EMAIL=... ADMIN_PASSWORD=... pnpm create-admin` (cria/promove o admin à mão; em produção o app já cria o admin sozinho com `ADMIN_EMAIL`/`ADMIN_PASSWORD` no ambiente, só se o e-mail não existir; não há mais "primeiro usuário vira admin")
 - `pnpm migrate:create <nome>` (após mudar coleções/campos; commitar `src/migrations/`) · `pnpm migrate` (produção, antes do `seed:content` e do build)
 - `pnpm dev` · `pnpm build && pnpm start` · `pnpm generate:types` (rodar após mudar coleções)
 - `bash scripts/test-ai-flow.sh` (10 verificações do fluxo de IA; precisa de `pnpm start` no ar)
@@ -48,4 +48,4 @@ Contexto e decisões: doc `decisoes-tecnicas-blog.md` no Project "Reboot". Medi�
 ## Pendências
 
 Tema próprio · publicação agendada com o portão de aprovação (não testada) · e-mail (hoje só loga no console) · purga de cache da Cloudflare ao publicar, se cachear HTML ·
-sem usuário no banco, `/admin/create-first-user` fica aberto: rode `pnpm create-admin` antes de expor o deploy.
+defina `ADMIN_EMAIL`/`ADMIN_PASSWORD` no deploy (o admin nasce no primeiro boot e fecha `/admin/create-first-user`); depois pode apagar `ADMIN_PASSWORD` do ambiente.
