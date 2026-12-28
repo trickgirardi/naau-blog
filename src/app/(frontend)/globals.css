@@ -128,6 +128,10 @@
   --success: oklch(78% 0.08 200deg);
   --warning: oklch(89% 0.1 75deg);
   --error: oklch(75% 0.15 25deg);
+
+  /* Textura de fundo: cor da paleta recortada pelo elemento (ver body::before). */
+  --texture-ink: var(--primary);
+  --texture-opacity: 0.11;
 }
 
 [data-theme='dark'] {
@@ -166,6 +170,7 @@
   --success: oklch(28% 0.1 200deg);
   --warning: oklch(35% 0.08 70deg);
   --error: oklch(45% 0.1 25deg);
+  --texture-opacity: 0.09;
 }
 
 @theme inline {
@@ -227,4 +232,37 @@ html {
 html[data-theme='dark'],
 html[data-theme='light'] {
   opacity: initial;
+}
+
+/* Os quatro elementos como fundo, um convite a lembrar do mundo fora da tela.
+   A página escolhe com data-element="agua|terra|fogo"; sem atributo, ar.
+   Fixa e parada: sem movimento atrás da leitura. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--texture-ink);
+  opacity: var(--texture-opacity);
+  mask-image: var(--texture, url('/textures/ar.webp'));
+  mask-size: 48rem;
+}
+
+body:has([data-element='agua']) {
+  --texture: url('/textures/agua.webp');
+}
+
+body:has([data-element='terra']) {
+  --texture: url('/textures/terra.webp');
+}
+
+body:has([data-element='fogo']) {
+  --texture: url('/textures/fogo.webp');
+}
+
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce), print {
+  body::before {
+    display: none;
+  }
 }

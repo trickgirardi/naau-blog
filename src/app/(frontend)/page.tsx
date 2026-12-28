@@ -32,7 +32,7 @@ export default async function HomePage() {
   })
 
   return (
-    <main>
+    <main data-element="agua">
       <section className="border-b border-border">
         <div className="container py-20 md:py-28">
           <div className="max-w-3xl">
