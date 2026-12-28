@@ -15,6 +15,7 @@ import { getServerSideURL } from '@/utilities/getURL'
 import { formAntiSpam } from '@/hooks/formAntiSpam'
 import { storagePlugins } from './storage'
 import { brand } from '@/config/brand'
+import { mcp } from '@/mcp'
 
 const generateTitle: GenerateTitle<Post | Page> = ({ doc }) => {
   return doc?.title ? `${doc.title}${brand.titleSuffix}` : brand.name
@@ -28,6 +29,7 @@ const generateURL: GenerateURL<Post | Page> = ({ doc }) => {
 
 export const plugins: Plugin[] = [
   ...storagePlugins,
+  mcp,
   redirectsPlugin({
     collections: ['pages', 'posts'],
     overrides: {

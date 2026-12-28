@@ -17,16 +17,30 @@ Contexto e decisões: doc `decisoes-tecnicas-blog.md` no Project "Reboot". Medi�
 - `ADMIN_EMAIL=... ADMIN_PASSWORD=... pnpm create-admin` (cria/promove o admin à mão; em produção o app já cria o admin sozinho com `ADMIN_EMAIL`/`ADMIN_PASSWORD` no ambiente, só se o e-mail não existir; não há mais "primeiro usuário vira admin")
 - `pnpm migrate:create <nome>` (após mudar coleções/campos; commitar `src/migrations/`) · `pnpm migrate` (produção, antes do `seed:content` e do build)
 - `pnpm dev` · `pnpm build && pnpm start` · `pnpm generate:types` (rodar após mudar coleções)
-- `bash scripts/test-ai-flow.sh` (10 verificações do fluxo de IA; precisa de `pnpm start` no ar)
+- `bash scripts/test-ai-flow.sh` (16 verificações do fluxo de IA e do MCP; precisa de `pnpm start` no ar)
+
+## MCP (agentes de IA criam rascunhos)
+
+Servidor em `POST /api/mcp` (`src/mcp/`), com uma única ferramenta, `criarRascunho`. Autentica com a API key
+de um usuário com papel `agent` (no painel: Usuários → criar "Agente de IA" → ativar API Key). Exemplo:
+
+```bash
+claude mcp add --transport http naau https://SEU-DOMINIO/api/mcp --header "Authorization: users API-Key SUA_CHAVE"
+```
+
+Local: `http://localhost:3000/api/mcp`. Não habilitar coleções no plugin (daria ao agente campos livres).
 
 ## Regras que NÃO podem ser quebradas
 
 1. Conteúdo de IA nunca vai ao ar sem humano: o agente (papel `agent`) só cria rascunhos `ai_draft`
    e post de origem IA só publica se `aiMeta.reviewStatus === 'approved'`
    (`src/collections/Posts/hooks/aiWorkflow.ts`). Vale para painel, REST, Local API e agendamento.
-2. A única porta de entrada da IA é `POST /api/posts/ai-draft` (`src/endpoints/aiDraft.ts`):
+2. A IA entra só por `POST /api/posts/ai-draft` e pela ferramenta MCP `criarRascunho`, ambas via
+   `createAiDraft` (`src/endpoints/aiDraft.ts`):
    campos em lista fixa, fonte (`sources`) obrigatória, o agente não escolhe status nem datas.
 3. Papéis: `admin` (você), `reviewer` (cliente), `agent` (API key, nunca entra no painel).
+   A chave do `agent` não tem acesso a nada na REST/GraphQL além das portas da regra 2
+   (`src/access/lockOutAgent.ts`); endpoint novo precisa checar o papel por conta própria.
    Campos internos da IA (modelo, versão do brief, texto original) só o admin lê.
 4. Slugs usam `ptSlugify` (transliteração). Não voltar ao slugify padrão do Payload: ele remove acentos.
 5. Produção usa migrations (`payload migrate`), nunca o push automático do modo dev.

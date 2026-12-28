@@ -13,6 +13,8 @@ import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
 import { onInit } from './bootstrap/onInit'
+import { lockOutAgent } from './access/lockOutAgent'
+import { isAgentUser } from './access/roles'
 import { migrations } from './migrations'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
@@ -21,7 +23,7 @@ import { getServerSideURL } from './utilities/getURL'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
-export default buildConfig({
+const config = buildConfig({
   admin: {
     components: {
       // The `BeforeLogin` component renders a message that you see while logging into your admin panel.
@@ -77,8 +79,8 @@ export default buildConfig({
   jobs: {
     access: {
       run: ({ req }: { req: PayloadRequest }): boolean => {
-        // Allow logged in users to execute this endpoint (default)
-        if (req.user) return true
+        // Allow logged in users to execute this endpoint (default), except the AI agent
+        if (req.user) return !isAgentUser(req.user)
 
         const secret = process.env.CRON_SECRET
         if (!secret) return false
@@ -93,3 +95,5 @@ export default buildConfig({
     tasks: [],
   },
 })
+
+export default config.then(lockOutAgent)
